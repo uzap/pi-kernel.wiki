@@ -15,7 +15,7 @@ This wiki contains useful information regarding the ZapPi Linux kernel.
 ## Features
 * Linux 5.10.y 32-bit kernel (until 64-bit RasPiOS release)
 * Based on Raspberry Pi [release tags](https://github.com/raspberrypi/linux/tags) for stability
-* [300Hz](https://lwn.net/Articles/208411/) timer frequency
+* [300Hz](https://lwn.net/Articles/208411/) timer frequency for ARMv7+
 * [Link Time Optimization](https://llvm.org/docs/LinkTimeOptimization.html)
 * Compiled using [Clang "Nightlies"](https://apt.llvm.org/)
 * Compiler optimizations (-O3, -mtune to cpu, -ffp-model=fast)
