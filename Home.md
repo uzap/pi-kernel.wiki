@@ -72,7 +72,7 @@ RPi4:
 * [Latest build](https://jenkins.zap.ooo/job/pi4-kernel/lastSuccessfulBuild/artifact/out/)
 * [Last 50 builds](https://jenkins.zap.ooo/job/pi4-kernel/)
 
-RPi2/3:
+RPi2/3(+ Zero 2 W):
 * [Latest build](https://jenkins.zap.ooo/job/pi2_3-kernel/lastSuccessfulBuild/artifact/out/)
 * [Last 50 builds](https://jenkins.zap.ooo/job/pi2_3-kernel/)
 
