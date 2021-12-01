@@ -13,7 +13,7 @@ This wiki contains useful information regarding the ZapPi Linux kernel.
 
 
 ## Features
-* Linux 5.10.y 32-bit kernel (until 64-bit RasPiOS release)
+* Linux 5.10.y 32-bit kernel (until kernel v5.15.y)
 * Based on Raspberry Pi [release tags](https://github.com/raspberrypi/linux/tags) for stability
 * [300Hz](https://lwn.net/Articles/208411/) timer frequency for ARMv7+
 * [Link Time Optimization](https://llvm.org/docs/LinkTimeOptimization.html)
@@ -39,7 +39,7 @@ Zap Kernel is intended to be a "drag-and-drop" replacement for Raspberry Pi OS.
 ```
 sudo cp /boot/kernel.img /boot/kernel-bck.img
 ```
-* RPi2/3:
+* RPi2/3 (+ Zero 2 W):
 ```
 sudo cp /boot/kernel7.img /boot/kernel7-bck.img
 ```
