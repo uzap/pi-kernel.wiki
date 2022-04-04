@@ -47,6 +47,11 @@ sudo cp /boot/kernel7.img /boot/kernel7-bck.img
 sudo cp /boot/kernel7l.img /boot/kernel7l-bck.img
 ```
 
+* RPi64:
+```
+sudo cp /boot/kernel8.img /boot/kernel8-bck.img
+```
+
 **Unzip the package** into a directory:
 ```
 unzip zap-kernel_*-202X-XX-XX.zip -d out
