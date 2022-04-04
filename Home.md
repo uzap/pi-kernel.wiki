@@ -82,7 +82,7 @@ sudo apt install git bc bison curl flex libssl-dev make libc6-dev libncurses5-de
 
 LLVM from most sources should be fine to cross compile with the 'compile' script to build, so long as `LLVM_DIR` is set to the root of the LLVM install.
 
-Although ZLLVM is recommended and can be easily downloaded with:
+Although ZLLVM is recommended for x86, as it is optimized to build this code, and can be easily downloaded with:
 ```
 sh zap/get-zllvm.sh
 ```
