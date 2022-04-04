@@ -13,22 +13,20 @@ This wiki contains useful information regarding the ZapPi Linux kernel.
 
 
 ## Features
-* Linux 5.10.y 32-bit kernel (64-bit support will be added with kernel v5.15.y)
+* Linux 5.15.y
 * Based on Raspberry Pi [release tags](https://github.com/raspberrypi/linux/tags) for stability
 * [300Hz](https://lwn.net/Articles/208411/) timer frequency for ARMv7+
 * [Link Time Optimization](https://llvm.org/docs/LinkTimeOptimization.html)
-* Compiled using [Clang "Nightlies"](https://apt.llvm.org/)
-* Compiler optimizations (-O3, -mtune to cpu, -ffp-model=fast)
+* Compiled using [ZLLVM](https://github.com/uzap/zllvm)
+* Compiler optimizations (-O3, -mtune to cpu, -polly, -compiler-rt)
 * Disabled debugging options to help performance
 * [Multigenerational LRU](https://lwn.net/Articles/856931/) (Disabled/Untested on ARMv6)
 * Rockchip Linux boot time optimizations
 * [BBRv2 TCP congestion control](https://github.com/google/bbr)
 * Mainline scheduler backports
-* Rockchip Linux scheduler performance patch
-* Scheduler task-based CPUFreq boosting (no-op on ARMv6)
+* Scheduler optimization by skipping some calculations
 * Misc enhancements from Android, Tizen, Linux
 * Tons of inspiration (+patches) from [Zen Kernel](https://github.com/zen-kernel/zen-kernel)
-* [Full list of changes compared to upstream RPi](https://gist.github.com/notcarbide/46046c88ea676e1630a8bed4f42719e6)
 
 ## Install
 Zap Kernel is intended to be a "drag-and-drop" replacement for Raspberry Pi OS.
@@ -50,7 +48,7 @@ sudo cp /boot/kernel7l.img /boot/kernel7l-bck.img
 
 **Unzip the package** into a directory:
 ```
-unzip zappi*-kernel-202X-XX-XX.zip -d out
+unzip zap-kernel_*-202X-XX-XX.zip -d out
 ```
 
 **Run the install script** within the extracted directory:
@@ -66,16 +64,30 @@ kernel=kernel7l-bck.img
 Use whichever `*-bck.img` name referenced above.
 
 ## Download
-Currently builds are served through Jenkins. (Sorted by level of support.)
 
-RPi4:
-* [Latest build](https://jenkins.zap.ooo/job/pi4-kernel/lastSuccessfulBuild/artifact/out/)
-* [Last 50 builds](https://jenkins.zap.ooo/job/pi4-kernel/)
+Downloads can be found in [Releases](https://github.com/uzap/pi-kernel/releases)
 
-RPi2/3(+ Zero 2 W):
-* [Latest build](https://jenkins.zap.ooo/job/pi2_3-kernel/lastSuccessfulBuild/artifact/out/)
-* [Last 50 builds](https://jenkins.zap.ooo/job/pi2_3-kernel/)
+Signatures (.asc) included can be used to verify the downloaded file against uZap Maintainer's public key:
+```
+gpg --recv-keys D85C9504501468CB
+gpg --verify zap-kernel*.zip.asc zap-kernel*.zip
+```
 
-RPi0/1:
-* [Latest build](https://jenkins.zap.ooo/job/pi-kernel/lastSuccessfulBuild/artifact/out/)
-* [Last 50 builds](https://jenkins.zap.ooo/job/pi-kernel/)
+## Building
+Compiling this kernel source requires the following dependencies:
+```
+sudo apt install git bc bison curl flex libssl-dev make libc6-dev libncurses5-dev libffi7
+```
+
+LLVM from most sources should be fine to cross compile with the 'compile' script to build, so long as `LLVM_DIR` is set to the root of the LLVM install.
+
+Although ZLLVM is recommended and can be easily downloaded with:
+```
+sh zap/get-zllvm.sh
+```
+
+Compiling the kernel can be done using something similar to the resulting output of the script, for example:
+```
+./compile rpi0w rpi2 rpi400 rpi64 LLVM_DIR=~/zllvm-14
+```
+will compile a 32-bit kernel for rpi0w, rpi2, rpi400 & the unified 64-bit kernel (for [64-bit capable devices](https://www.raspberrypi.com/news/raspberry-pi-os-64-bit/)).
