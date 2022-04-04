@@ -8,6 +8,7 @@ This wiki contains useful information regarding the ZapPi Linux kernel.
 1. **[Features](https://github.com/uzap/pi-kernel/wiki#features)**
 2. **[Install](https://github.com/uzap/pi-kernel/wiki#install)**
 3. **[Download](https://github.com/uzap/pi-kernel/wiki#download)**
+4. **[Building](https://github.com/uzap/pi-kernel/wiki#building)**
 
 ***
 
